@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061322">
+<meta name="description" content="NORDBLUT – Nordic Music World. Musik, die unter die Haut geht. viking_heart wolfskind und SVARTGARÐR.">
+<title>NORDBLUT – Nordic Music World</title>
+<style>
+:root{--ice:#9bdcff;--blue:#2879ad;--ink:#030914;--panel:#07182a;--line:#285678}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#eaf6ff;font-family:Georgia,"Times New Roman",serif}
+a{color:var(--ice)}button,input{font:inherit}button{background:#0d2b45;border:1px solid #4388b6;color:#e5f6ff;padding:10px 14px;border-radius:9px;cursor:pointer}button:hover{background:#1b5279}
+header{min-height:450px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 20px;background:linear-gradient(180deg,#02081288,#020812e8),url("assets/artist-cover.png") center 35%/cover}
+header .overline{letter-spacing:4px;color:#a6e2ff;font-size:13px}header h1{font-size:clamp(36px,7vw,72px);margin:14px 0;text-shadow:0 0 25px #58baff;letter-spacing:3px}header p{font-size:clamp(15px,3vw,22px);max-width:720px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#061526;border-block:1px solid var(--line);position:sticky;top:0;z-index:5}
+main{max-width:1100px;margin:auto;padding:25px 18px}section{padding:24px 0}h2{font-size:30px;color:var(--ice)}.lead{font-size:18px;line-height:1.6;color:#c5e1f4}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#102d48,#06101d);box-shadow:0 8px 25px #0005}.card h3{color:#c6eaff}.symbol{font-size:38px}.artist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}.artist img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.player{background:#07192b;border:1px solid var(--line);border-radius:14px;padding:18px}.player audio,.player video{width:100%;margin-top:12px}.filelabel{display:inline-block;background:#123957;border:1px solid #4388b6;padding:10px;border-radius:9px;cursor:pointer;margin:8px 0}.filelabel input{display:none}.playlist{margin-top:14px}.track{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #1d4058}.track span{overflow-wrap:anywhere}.track button{flex-shrink:0}.quote{text-align:center;padding:30px;border:1px solid var(--line);background:#07192b;border-radius:14px;font-style:italic;font-size:22px;color:#c8eaff}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#8abbdc;letter-spacing:2px;font-size:12px}
+@media(max-width:650px){.artist{grid-template-columns:1fr}header{min-height:360px}nav button{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="overline">ᚾᛟᚱᛞᛒᛚᚢᛏ · SVARTGARÐR</div>
+<h1>viking_heart wolfskind</h1>
+<p>Musik, die unter die Haut geht.<br>Eine Stimme. Tausend Geschichten. Ein Weg durch die Welten.</p>
+</header>
+<nav>
+<button onclick="document.getElementById('home').scrollIntoView()">Start</button>
+<button onclick="document.getElementById('music').scrollIntoView()">Musikplayer</button>
+<button onclick="document.getElementById('videos').scrollIntoView()">Videoplayer</button>
+<button onclick="document.getElementById('artist').scrollIntoView()">Über den Künstler</button>
+<button onclick="document.getElementById('community').scrollIntoView()">SVARTGARÐR</button>
+</nav>
+<main>
+<section id="home">
+<h2>Willkommen in der nordischen Musikwelt</h2>
+<p class="lead">Tauche ein in Klangwelten voller nordischer Sagen, alter Pfade, Ahnen, Natur und tiefer Emotionen. Entdecke Musik, die nicht nur gehört, sondern gefühlt werden soll.</p>
+<div class="cards">
+<div class="card"><div class="symbol">🎵</div><h3>Musik</h3><p>Nordic Viking Music, Pagan Folk, Ritualklänge und emotionale Songs.</p></div>
+<div class="card"><div class="symbol">🎬</div><h3>Videos</h3><p>Musikvideos und visuelle Geschichten aus deiner nordischen Welt.</p></div>
+<div class="card"><div class="symbol">🐺</div><h3>Künstler</h3><p>viking_heart wolfskind · NORDBLUT · Der Alte Pfad</p></div>
+<div class="card"><div class="symbol">ᛟ</div><h3>Gemeinschaft</h3><p>SVARTGARÐR – verschiedene Wege, verschiedene Stimmen, ein gemeinsames Herz.</p></div>
+</div>
+</section>
+<section id="music">
+<h2>♫ Dein Musikplayer</h2><p>Wähle Musikdateien von deinem Gerät aus und spiele sie direkt auf dieser Seite ab.</p>
+<div class="player"><strong id="trackTitle">NORDBLUT Player · Deine Musik</strong><br>
+<label class="filelabel">＋ Musikdateien hinzufügen <input id="audioFiles" type="file" accept="audio/*" multiple></label>
+<audio id="audioPlayer" controls preload="metadata"></audio><div id="audioList" class="playlist"></div></div>
+</section>
+<section id="videos">
+<h2>▶ Dein Videoplayer</h2><p>Wähle Videos von deinem Gerät. Die Wiedergabe erfolgt direkt im Browser.</p>
+<div class="player"><label class="filelabel">＋ Videos auswählen <input id="videoFiles" type="file" accept="video/*" multiple></label>
+<video id="videoPlayer" controls playsinline></video><div id="videoList" class="playlist"></div></div>
+</section>
+<section id="artist">
+<h2>Über den Künstler</h2><div class="artist"><div><h3>viking_heart wolfskind</h3><p class="lead">NORDBLUT ist meine musikalische Identität. Meine Musik entsteht aus Leidenschaft, Fantasie, persönlichen Erfahrungen und der Liebe zu den alten Geschichten unserer Ahnen.</p><p>Von kraftvollen Wikingerhymnen über mystische Ritualmusik bis hin zu tief emotionalen Liedern über Familie, Liebe, Verlust, Freundschaft und Zusammenhalt.</p><p>Meine Werte: Freiheit · Stärke · Ehre · Naturverbundenheit · Mut, den eigenen Weg zu gehen.</p></div><img src="assets/artist-cover.png" alt="Nordischer Künstler-Steckbrief von viking_heart wolfskind"></div>
+</section>
+<section id="community"><h2>ᛟ SVARTGARÐR ᛟ</h2><p class="lead">Eine Gemeinschaft unabhängiger Künstler und KI-Musikschaffender. Unterschiedliche Wege, unterschiedliche Stimmen – aber ein gemeinsames Herz.</p><div class="quote">„Respekt und Ehre. Wir sind alle gleich.“</div></section>
+</main>
+<footer>NORDBLUT · viking_heart wolfskind · SVARTGARÐR<br><br>DER ALTE PFAD · NORDIC MUSIC WORLD</footer>
+<script>
+const audio=document.getElementById('audioPlayer'),video=document.getElementById('videoPlayer');
+let audioFiles=[],videoFiles=[],audioUrls=[],videoUrls=[];
+function addFiles(input,type){
+ const files=[...input.files];if(!files.length)return;
+ const list=type==='audio'?document.getElementById('audioList'):document.getElementById('videoList');
+ const player=type==='audio'?audio:video;const arr=type==='audio'?audioFiles:videoFiles;const urls=type==='audio'?audioUrls:videoUrls;
+ files.forEach(file=>{const url=URL.createObjectURL(file);urls.push(url);arr.push({file,url});const row=document.createElement('div');row.className='track';const name=document.createElement('span');name.textContent=(type==='audio'?'♫ ':'▶ ')+file.name;const play=document.createElement('button');play.textContent='Abspielen';play.onclick=()=>{player.src=url;player.load();player.play();if(type==='audio')document.getElementById('trackTitle').textContent=file.name};row.append(name,play);list.append(row)});
+ if(arr.length===files.length){player.src=arr[0].url;if(type==='audio')document.getElementById('trackTitle').textContent=arr[0].file.name}
+}
+document.getElementById('audioFiles').addEventListener('change',e=>addFiles(e.target,'audio'));
+document.getElementById('videoFiles').addEventListener('change',e=>addFiles(e.target,'video'));
+window.addEventListener('beforeunload',()=>[...audioUrls,...videoUrls].forEach(URL.revokeObjectURL));
+</script>
+</body>
+</html>
